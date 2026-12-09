@@ -1,7 +1,6 @@
 import Link from "next/link";
 import {
   ArrowRight,
-  BatteryCharging,
   BellRing,
   CheckCircle2,
   Cpu,
@@ -9,7 +8,6 @@ import {
   Facebook,
   Lock,
   MapPin,
-  ShieldCheck,
   Truck,
   Zap,
 } from "lucide-react";

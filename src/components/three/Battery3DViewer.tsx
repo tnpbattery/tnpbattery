@@ -187,6 +187,17 @@ export function Battery3DViewer({
     }
   }, [activeModule]);
 
+  const batteryBrand = battery?.brand;
+  const batteryModelName = battery?.model_name;
+  const batteryType = battery?.battery_type;
+  const batteryCapacityAh = battery?.capacity_ah;
+  const batteryCca = battery?.cca;
+  const batteryVoltage = battery?.voltage;
+  const batteryWarrantyMonths = battery?.warranty_months;
+  const batterySku = battery?.sku;
+  const batteryCaseColor = battery?.case_color;
+  const batteryTopColor = battery?.top_color;
+
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
@@ -246,8 +257,8 @@ export function Battery3DViewer({
     const rootGroup = new THREE.Group();
     scene.add(rootGroup);
 
-    const caseColor = battery?.case_color || "#18181b";
-    const topColor = battery?.top_color || "#f59e0b";
+    const caseColor = batteryCaseColor || "#18181b";
+    const topColor = batteryTopColor || "#f59e0b";
 
     // 1. OUTER CASING GROUP
     const casingGroup = new THREE.Group();
@@ -286,7 +297,18 @@ export function Battery3DViewer({
     }
 
     // Front technical label plate
-    const labelTexture = createLabelTexture(battery);
+    const labelTexture = createLabelTexture({
+      brand: batteryBrand,
+      model_name: batteryModelName,
+      battery_type: batteryType,
+      capacity_ah: batteryCapacityAh,
+      cca: batteryCca,
+      voltage: batteryVoltage,
+      warranty_months: batteryWarrantyMonths,
+      sku: batterySku,
+      case_color: batteryCaseColor,
+      top_color: batteryTopColor,
+    });
     const labelGeo = new THREE.PlaneGeometry(2.75, 1.38);
     const labelMat = new THREE.MeshStandardMaterial({
       map: labelTexture,
@@ -574,16 +596,16 @@ export function Battery3DViewer({
       renderer.dispose();
     };
   }, [
-    battery?.brand,
-    battery?.model_name,
-    battery?.battery_type,
-    battery?.capacity_ah,
-    battery?.cca,
-    battery?.voltage,
-    battery?.warranty_months,
-    battery?.sku,
-    battery?.case_color,
-    battery?.top_color,
+    batteryBrand,
+    batteryModelName,
+    batteryType,
+    batteryCapacityAh,
+    batteryCca,
+    batteryVoltage,
+    batteryWarrantyMonths,
+    batterySku,
+    batteryCaseColor,
+    batteryTopColor,
   ]);
 
   const currentSpec =
